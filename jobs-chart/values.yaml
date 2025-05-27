@@ -1,0 +1,22 @@
+config:
+  ENV: "dev"
+  MIGRATION_MODE: "safe"
+
+secret:
+  DB_HOST: "postgres://user:password@hostname:5432/dbname"
+  DB_USER: "user"
+  DB_PASSWORD: "password"
+  
+jobName: db-migration-job
+
+image:
+  repository: your-app-image
+  tag: latest
+  pullPolicy: IfNotPresent
+
+profileName: dev
+
+command: ["java", "-jar", "entity-migration-manager.jar", "--spring.profiles.active={{ .Values.profileName }}"]
+
+backoffLimit: 3
+restartPolicy: Never
