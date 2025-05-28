@@ -35,6 +35,11 @@ resource "helm_release" "jobs-deployment" {
       value = "${var.profile_name}"
     }
 
+    set {
+      name = "jobName"
+      value = "${var.application_name}-job"
+    }
+
 
     values = [
         "${file("jobs-chart/values.yaml")}"
