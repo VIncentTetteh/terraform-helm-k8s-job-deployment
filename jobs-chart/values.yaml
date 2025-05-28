@@ -16,7 +16,7 @@ image:
 
 profileName: dev
 
-command: ["java", "-jar", "entity-migration-manager.jar", "--spring.profiles.active={{ .Values.profileName }}"]
+command: ["java", "-jar", "app.jar", "--spring.profiles.active={{ .Values.profileName }}"]
 
 backoffLimit: 3
 restartPolicy: Never
