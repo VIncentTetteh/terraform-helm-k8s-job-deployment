@@ -1,8 +1,10 @@
+{{- $root := . }}
+
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "jobs-chart.fullname" . }}-config
+  name: {{ include "jobs-chart.fullname" $root }}-config
 data:
-  {{- range $key, $value := .Values.config }}
+  {{- range $key, $value := $root.Values.config }}
   {{ $key }}: "{{ $value }}"
   {{- end }}

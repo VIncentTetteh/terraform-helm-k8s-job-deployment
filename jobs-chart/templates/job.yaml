@@ -12,12 +12,14 @@ spec:
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command: {{ toJson .Values.command }}
           env:
+            {{- $root := . }}
+
             # From ConfigMap
             {{- range $key, $value := .Values.config }}
             - name: {{ $key }}
               valueFrom:
                 configMapKeyRef:
-                  name: {{ include "jobs-chart.fullname" . }}-config
+                  name: {{ include "jobs-chart.fullname" $root }}-config
                   key: {{ $key }}
             {{- end }}
 
@@ -26,7 +28,8 @@ spec:
             - name: {{ $key }}
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "jobs-chart.fullname" . }}-secret
+                  name: {{ include "jobs-chart.fullname" $root }}-secret
                   key: {{ $key }}
             {{- end }}
+
       restartPolicy: {{ .Values.restartPolicy }}
