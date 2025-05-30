@@ -17,17 +17,17 @@ resource "helm_release" "jobs-deployment" {
       value = "${var.image_tag}"
     }
     set {
-      name = "secret.DB_HOST"
+      name = "secret.MYSQL_HOST"
       value = "${var.db_host}"
     }
 
     set {
-      name = "secret.DB_USER"
+      name = "secret.MYSQL_USER"
       value = "${var.db_user}"
     }
 
     set {
-      name = "secret.DB_PASSWORD"
+      name = "secret.MYSQL_PASSWORD"
       value = "${var.db_password}"
     }
     set {

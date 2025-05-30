@@ -3,10 +3,10 @@ config:
   MIGRATION_MODE: "safe"
 
 secret:
-  DB_HOST: "postgres://user:password@hostname:5432/dbname"
-  DB_USER: "user"
-  DB_PASSWORD: "password"
-  
+  MYSQL_HOST: "postgres://user:password@hostname:5432/dbname"
+  MYSQL_USER: "user"
+  MYSQL_PASSWORD: "password"
+
 jobName: db-migration-job
 
 image:
