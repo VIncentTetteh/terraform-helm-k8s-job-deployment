@@ -33,3 +33,14 @@ variable "profile_name" {
   default = "default"
   description = "Profile name for the application"
 }
+
+variable "db_port" {
+  default = "3306"
+  description = "Database port"
+  
+}
+
+variable "db_name" {
+  default = ""
+  description = "Database name"
+}

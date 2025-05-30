@@ -40,6 +40,16 @@ resource "helm_release" "jobs-deployment" {
       value = "${var.application_name}-job"
     }
 
+    set {
+      name = "secret.MYSQL_DATABASE_NAME"
+      value = "${var.db_name}"
+    }
+
+    set {
+      name = "secret.MYSQL_PORT"
+      value = "${var.db_port}"
+    }
+
 
     values = [
         "${file("jobs-chart/values.yaml")}"

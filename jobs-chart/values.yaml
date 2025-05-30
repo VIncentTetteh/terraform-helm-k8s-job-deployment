@@ -6,6 +6,8 @@ secret:
   MYSQL_HOST: "postgres://user:password@hostname:5432/dbname"
   MYSQL_USER: "user"
   MYSQL_PASSWORD: "password"
+  MYSQL_PORT: "3306"
+  MYSQL_DATABASE_NAME: "dbname"
 
 jobName: db-migration-job
 
