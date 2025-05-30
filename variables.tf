@@ -41,6 +41,6 @@ variable "db_port" {
 }
 
 variable "db_name" {
-  default = ""
+  default = "business_management_service"
   description = "Database name"
 }
