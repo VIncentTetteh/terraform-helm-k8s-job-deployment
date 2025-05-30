@@ -16,7 +16,7 @@ image:
 
 profileName: dev
 
-command: ["java", "-jar", "app.jar", "--spring.profiles.active={{ .Values.profileName }}"]
+command: ["java", "-jar", "app.jar", "--spring.profiles.active=business_management_service"]
 
 backoffLimit: 3
 restartPolicy: Never
