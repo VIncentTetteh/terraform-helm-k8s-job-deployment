@@ -16,7 +16,6 @@ image:
   tag: latest
   pullPolicy: IfNotPresent
 
-profileName: dev
 
 command: ["java", "-jar", "app.jar", "--spring.profiles.active=business_management_service"]
 

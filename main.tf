@@ -16,6 +16,7 @@ resource "helm_release" "jobs-deployment" {
       name = "image.tag"
       value = "${var.image_tag}"
     }
+    
     set {
       name = "secret.MYSQL_HOST"
       value = "${var.db_host}"
@@ -30,10 +31,7 @@ resource "helm_release" "jobs-deployment" {
       name = "secret.MYSQL_PASSWORD"
       value = "${var.db_password}"
     }
-    set {
-      name = "profileName"
-      value = "${var.profile_name}"
-    }
+  
 
     set {
       name = "jobName"
@@ -48,6 +46,10 @@ resource "helm_release" "jobs-deployment" {
     set {
       name = "secret.MYSQL_PORT"
       value = "${var.db_port}"
+    }
+    set {
+      name = "command"
+      value = "${var.command}"
     }
 
 

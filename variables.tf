@@ -15,24 +15,23 @@ variable "image_tag" {
 variable "db_host" {
   default = ""
   description = "Database host"
+  sensitive = true
   
 }
 
 variable "db_user" {
   default = ""
   description = "Database user"
+  sensitive = true
   
 }
 
 variable "db_password" {
   default = ""
   description = "Database password"
+  sensitive = true
 }
 
-variable "profile_name" {
-  default = "default"
-  description = "Profile name for the application"
-}
 
 variable "db_port" {
   default = "3306"
@@ -43,4 +42,10 @@ variable "db_port" {
 variable "db_name" {
   default = "business_management_service"
   description = "Database name"
+  sensitive = true
+}
+
+variable "command" {
+  default = ["java", "-jar", "app.jar", "--spring.profiles.active=business_management_service"]
+  description = "Command to run in the job"
 }
