@@ -16,7 +16,7 @@ resource "helm_release" "jobs-deployment" {
       name = "image.tag"
       value = "${var.image_tag}"
     }
-    
+
     set {
       name = "secret.MYSQL_HOST"
       value = "${var.db_host}"
@@ -49,7 +49,7 @@ resource "helm_release" "jobs-deployment" {
     }
     set {
       name = "command"
-      value = "${var.command}"
+      value = jsonencode(var.command)
     }
 
 
