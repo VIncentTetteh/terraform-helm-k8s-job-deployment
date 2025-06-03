@@ -17,7 +17,7 @@ image:
   pullPolicy: IfNotPresent
 
 
-command: ["java", "-jar", "app.jar", "--spring.profiles.active=business_management_service"]
+command: ${jsonencode(command)}
 
 backoffLimit: 3
 restartPolicy: Never

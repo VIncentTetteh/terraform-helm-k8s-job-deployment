@@ -49,7 +49,7 @@ resource "helm_release" "jobs-deployment" {
 
   set {
     name  = "command"
-    value = jsonencode(split(" ", var.command))
+    value = var.command
   }
 
   values = [
