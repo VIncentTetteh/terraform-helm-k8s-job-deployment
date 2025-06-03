@@ -47,8 +47,9 @@ resource "helm_release" "jobs-deployment" {
       name = "secret.MYSQL_PORT"
       value = "${var.db_port}"
     }
+    
     set {
-      name = "command"
+      name  = "command"
       value = jsonencode(var.command)
     }
 

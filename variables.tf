@@ -46,7 +46,7 @@ variable "db_name" {
 }
 
 variable "command" {
+  description = "Command to run in the job"
   type        = list(string)
   default     = ["java", "-jar", "app.jar", "--spring.profiles.active=business_management_service"]
-  description = "Command to run in the job"
 }
